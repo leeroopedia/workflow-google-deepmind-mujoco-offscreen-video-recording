@@ -1,0 +1,25 @@
+# Batch recording configuration example
+#
+# Defines multiple recording jobs that will be executed sequentially.
+# Each job can override any default parameter.
+
+jobs:
+  - model: examples/pendulum.xml
+    duration: 5.0
+    fps: 30.0
+    width: 640
+    height: 480
+    output: output/pendulum_rgb
+    format: png
+    depth: false
+    timestamp: true
+
+  - model: examples/pendulum.xml
+    duration: 5.0
+    fps: 30.0
+    width: 640
+    height: 480
+    output: output/pendulum_depth
+    format: png
+    depth: true
+    timestamp: true

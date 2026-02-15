@@ -1,0 +1,23 @@
+<!-- Simple inverted pendulum model for testing offscreen recording.
+     This model creates a freely swinging pendulum attached to a fixed base. -->
+<mujoco model="pendulum">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <light diffuse=".5 .5 .5" pos="0 0 3" dir="0 0 -1"/>
+    <geom type="plane" size="1 1 0.1" rgba=".9 .9 .9 1"/>
+
+    <body name="pole" pos="0 0 1">
+      <joint name="hinge" type="hinge" axis="0 1 0"/>
+      <geom type="capsule" size="0.04" fromto="0 0 0 0 0 0.6" rgba=".2 .4 .8 1"/>
+
+      <body name="tip" pos="0 0 0.6">
+        <geom type="sphere" size="0.08" rgba=".8 .2 .2 1" mass="0.5"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="torque" joint="hinge" gear="1" ctrlrange="-3 3"/>
+  </actuator>
+</mujoco>
